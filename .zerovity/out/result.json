@@ -1,0 +1,90 @@
+{
+  "status": "needs_input",
+  "summary": "I reviewed the SCRUM-1 request and searched the repository for work-board and import code. The ticket has no acceptance criteria or implementation mapping, so the MVP scope and core work/board rules must be decided before a spec can be written.",
+  "questions": [
+    {
+      "id": "mvp-work-entry",
+      "text": "Which first-release behavior must SCRUM-1 deliver: manual work creation only, import only, or both?",
+      "options": [
+        "Create work manually",
+        "Import work",
+        "Create and import work"
+      ],
+      "why": "This is the primary branch in scope and determines whether the implementation is a board CRUD feature, an import feature, or both.",
+      "kind": "decision"
+    },
+    {
+      "id": "supported-imports",
+      "text": "Which import sources and file formats must be supported in the first release?",
+      "options": [
+        "Spreadsheet CSV or XLSX",
+        "Asana",
+        "Trello",
+        "Monday"
+      ],
+      "why": "The developer needs to know whether to implement parsing and mapping or external API authentication and provider-specific integrations.",
+      "kind": "decision"
+    },
+    {
+      "id": "work-board-rules",
+      "text": "What exact fields, board statuses, assignee permissions, due-date rules, and acceptance measures must the work board enforce?",
+      "why": "These details are needed to define the data model and measurable behavior instead of guessing product rules.",
+      "kind": "context_request"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": ".zerovity/out/triage.md",
+      "type": "text/markdown"
+    }
+  ],
+  "evidence": [
+    {
+      "type": "link",
+      "repo": "krisharingwala/work",
+      "note": "Jira SCRUM-1: https://krisharingwala.atlassian.net/browse/SCRUM-1"
+    },
+    {
+      "type": "command",
+      "command": "rg -i \"task|work item|board|import|spreadsheet|asana|trello|monday\" application readme.rst contributing.md",
+      "exitCode": 0,
+      "note": "Found no work-board or import implementation; only unrelated status, meeting, and notice references."
+    }
+  ],
+  "repos": [
+    {
+      "repo": "krisharingwala/work",
+      "changed": false,
+      "validation": "skipped",
+      "note": "Intent-only work: no production code or tests changed."
+    }
+  ],
+  "testCoverage": {
+    "run": [],
+    "skipped": [
+      {
+        "test": "Production test suite",
+        "reason": "No defect or implementation was reproduced or changed in the INTENT phase."
+      }
+    ]
+  },
+  "recommendation": "revise",
+  "triage": {
+    "complexity": "L",
+    "risk": "medium",
+    "skipSpec": false
+  },
+  "pathsTouched": [
+    "application/controllers",
+    "application/models",
+    "application/views",
+    "application/config/routes.php"
+  ],
+  "knowledgeRefs": [
+    {
+      "id": "01MAHG1PT6443196SNRA6PFVP2",
+      "version": "v1",
+      "usedFor": "SCRUM-1 request and ticket context"
+    }
+  ]
+}
