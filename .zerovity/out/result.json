@@ -1,33 +1,21 @@
 {
   "status": "done",
-  "summary": "The request is clear: create a professional React/MUI login page in the PHP/CodeIgniter app, validate email and password on submit, show field errors after each field with red borders, and preserve the existing credential/session success flow.",
+  "summary": "Created the ZF-2 product and technical specification for the React/MUI login page, with submit validation, existing authentication/session preservation, field-level errors, and testable acceptance criteria.",
   "questions": [],
   "artifacts": [
     {
-      "path": ".zerovity/out/triage.md",
-      "type": "triage"
+      "path": ".zerovity/out/spec.md",
+      "type": "spec"
     }
   ],
   "evidence": [
     {
-      "type": "file",
-      "note": "Ticket and answered questions: .zerovity/context/CONTEXT.md"
+      "type": "context",
+      "note": "Read CONTEXT.md and .zerovity/out/triage.md."
     },
     {
-      "type": "file",
-      "note": "Existing login UI: application/views/login.php"
-    },
-    {
-      "type": "file",
-      "note": "Existing submit behavior: assets/js/script.js"
-    },
-    {
-      "type": "file",
-      "note": "Existing credential endpoint: application/controllers/user.php"
-    },
-    {
-      "type": "file",
-      "note": "Existing credential model: application/models/login_model.php"
+      "type": "code",
+      "note": "Reviewed application/views/login.php, assets/js/script.js, application/controllers/user.php, application/models/login_model.php, application/controllers/admin.php, application/config/routes.php, and composer.json."
     }
   ],
   "repos": [
@@ -35,42 +23,56 @@
       "repo": "krisharingwala/work",
       "changed": true,
       "validation": "skipped",
-      "note": "INTENT-only triage; implementation and tests remain for later phases."
+      "note": "Spec-only change; no production code or test suite run."
     }
   ],
   "testCoverage": {
     "run": [],
     "skipped": [
       {
-        "test": "Runtime login reproduction",
-        "reason": "This is an implementation request, not a reported defect, and no runtime environment or test framework was identified."
+        "test": "pnpm test",
+        "reason": "SPEC phase does not execute production test changes."
       }
     ]
   },
   "recommendation": "accept",
-  "findings": [
-    {
-      "severity": "medium",
-      "text": "There is no existing React/MUI dependency or frontend build setup, so introducing React/MUI will add build and integration work."
-    },
-    {
-      "severity": "high",
-      "text": "The change touches authentication and session behavior through application/controllers/user.php and application/models/login_model.php."
-    }
-  ],
   "triage": {
     "complexity": "M",
     "risk": "high",
     "skipSpec": false
   },
   "pathsTouched": [
-    "application/views/login.php",
-    "assets/js/script.js",
-    "application/controllers/user.php",
-    "application/models/login_model.php",
-    "application/controllers/admin.php",
-    "package.json"
+    ".zerovity/out/spec.md",
+    ".zerovity/out/result.json"
   ],
-  "tasks": [],
-  "knowledgeRefs": []
+  "tasks": [
+    {
+      "id": "frontend-login",
+      "title": "Build the React/MUI login form and submit validation",
+      "paths": [
+        "package.json",
+        "package-lock.json",
+        "tsconfig.json",
+        "vite.config.ts",
+        "application/views/login.php",
+        "assets/js/",
+        "assets/css/"
+      ],
+      "repo": "krisharingwala/work",
+      "details": "R1, R2, R3, R7, R8"
+    },
+    {
+      "id": "auth-integration",
+      "title": "Preserve and verify login endpoint, session, and admin redirect",
+      "paths": [
+        "application/controllers/user.php",
+        "application/controllers/admin.php",
+        "application/models/login_model.php",
+        "application/config/routes.php",
+        "tests/"
+      ],
+      "repo": "krisharingwala/work",
+      "details": "R4, R5, R6, R8"
+    }
+  ]
 }
