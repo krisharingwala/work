@@ -2,16 +2,17 @@
 
 ## Summary
 
-The ticket title says `[fe]: login detail`, but the linked Jira text describes team project/work management onboarding copy for importing work and creating items. It does not specify a login feature, defect, or UI change. The restatement is therefore blocked until the intended login behavior is identified.
+The request is to create a professional-looking login page and validate its email and password fields before submit. Answers confirm success means valid credentials and the existing flow should redirect after successful login. The ticket body and Jira URL still do not state the failure behavior or exact visual rules.
 
 ## Evidence
 
-- Jira source: `https://krisharingwala.atlassian.net/browse/SCRUM-4` (ticket text is reproduced in `.zerovity/context/CONTEXT.md`).
-- The login UI currently renders in `application/views/login.php`, with the form submit handled by `assets/js/script.js`.
+- Jira source: `https://krisharingwala.atlassian.net/browse/SCRUM-4` (ticket text and answers are reproduced in `.zerovity/context/CONTEXT.md`).
+- The login UI is `application/views/login.php`; submit handling is `assets/js/script.js`.
 - The AJAX endpoint is `User::loginChk()` in `application/controllers/user.php`.
 - Credential validation is in `application/models/login_model.php`.
 - Successful login sets `log_user` in `application/controllers/user.php` and redirects to `admin`; admin session data is handled in `application/controllers/admin.php`.
-- No repository test files for this flow were found by searching for `*test*`; no defect reproduction is possible from the supplied text because no failing behavior is stated.
+- No MUI/React package or login test suite was found. The repository is a PHP/CodeIgniter and jQuery/Bootstrap-style application.
+- No defect reproduction is possible: the supplied ticket contains no login-specific failure scenario.
 
 ## Complexity and risk
 
@@ -20,11 +21,12 @@ The ticket title says `[fe]: login detail`, but the linked Jira text describes t
 
 ## Gaps
 
-- The Jira body conflicts with the ticket title and contains no login requirement.
-- It is unknown what "login detail" means: a login-page change, a defect fix, content copy, or something else.
-- No design reference, target route/state, or acceptance scenarios are provided.
-- It is unknown whether password hashing, remember-me behavior, invalid-login messaging, or redirect rules should change.
+- The Jira body contains work-management onboarding copy, not login acceptance criteria.
+- Required email/password validation rules are not stated (for example, minimum password length or password content).
+- It is unknown whether "MUI component design" means adding React/MUI or reproducing MUI-inspired styling in the existing PHP page.
+- Exact failure behavior is missing: field errors, credential-error text, and handling for network/server errors are not defined.
+- No visual reference or accessibility expectations are provided.
 
 ## Recommendation
 
-Stop in INTENT and request clarification. Do not write a spec or change production code until one checked requirement identifies the target behavior and acceptance criteria.
+Stop in INTENT and request the remaining UI and validation decisions. Do not write a spec or change production code until the repository approach and acceptance behavior are clear.
