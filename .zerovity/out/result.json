@@ -1,0 +1,92 @@
+{
+  "status": "needs_input",
+  "summary": "The ticket title suggests a login-detail change, but the Jira body is unrelated onboarding copy and defines no login behavior or defect. Repository search found the existing login view, JavaScript, controller, model, and session flow; no tests or reproducible defect were found.",
+  "questions": [
+    {
+      "id": "login-detail-intent",
+      "text": "What exact change should [fe]: login detail make in the login flow?",
+      "options": [
+        "Update the login page UI or copy",
+        "Fix an existing login defect",
+        "Change login, session, or redirect behavior",
+        "Remove or replace this work item"
+      ],
+      "why": "The Jira body is onboarding copy for work management, so the target behavior and affected files cannot be determined.",
+      "kind": "decision"
+    },
+    {
+      "id": "login-detail-source",
+      "text": "Provide the design, screenshot, linked ticket, or acceptance story that defines the intended login detail.",
+      "why": "It is needed to determine the exact UI fields, copy, states, and routes instead of guessing.",
+      "kind": "context_request"
+    },
+    {
+      "id": "login-detail-acceptance",
+      "text": "For the requested login change, what are the exact success and failure scenarios, including invalid credentials and the destination after successful login?",
+      "why": "This defines measurable acceptance behavior and whether authentication or only presentation code is in scope.",
+      "kind": "decision"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": ".zerovity/out/triage.md",
+      "type": "triage"
+    }
+  ],
+  "evidence": [
+    {
+      "type": "file",
+      "note": "Ticket text recorded in .zerovity/context/CONTEXT.md"
+    },
+    {
+      "type": "file",
+      "note": "Existing login UI: application/views/login.php"
+    },
+    {
+      "type": "file",
+      "note": "Existing login request handling: assets/js/script.js"
+    },
+    {
+      "type": "file",
+      "note": "Existing login endpoint and credential validation: application/controllers/user.php and application/models/login_model.php"
+    }
+  ],
+  "repos": [
+    {
+      "repo": "krisharingwala/work",
+      "changed": true,
+      "validation": "skipped",
+      "note": "INTENT-only repository inspection; no defect or implementation requirement was established."
+    }
+  ],
+  "testCoverage": {
+    "run": [],
+    "skipped": [
+      {
+        "test": "Login reproduction",
+        "reason": "No failing behavior or acceptance scenario is stated in SCRUM-4."
+      }
+    ]
+  },
+  "recommendation": "escalate",
+  "findings": [
+    {
+      "severity": "high",
+      "text": "SCRUM-4 title and body are inconsistent: the title suggests a frontend login change while the body describes work-management onboarding."
+    }
+  ],
+  "triage": {
+    "complexity": "M",
+    "risk": "high",
+    "skipSpec": false
+  },
+  "pathsTouched": [
+    "application/views/login.php",
+    "assets/js/script.js",
+    "application/controllers/user.php",
+    "application/models/login_model.php",
+    "application/controllers/admin.php"
+  ],
+  "tasks": [],
+  "knowledgeRefs": []
+}
